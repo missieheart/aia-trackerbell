@@ -107,6 +107,26 @@ main{padding:20px 16px 50px}
 .hero .hp img{height:200px;border-radius:14px;border:3px solid #fff;transform:rotate(3deg);box-shadow:0 10px 24px #0004;display:block}
 .foot{text-align:center;color:var(--red);font-style:italic;font-size:19px;margin-top:34px}
 @media(max-width:900px){.hero{padding:22px}.hero .hp{display:none}.hero h1{font-size:30px}}
+
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%}
+@media(max-width:700px){
+.hero{flex-direction:column;align-items:flex-start;gap:16px}
+.hero .face{width:92px;height:92px}
+.hero .tx{min-width:0;width:100%}
+.hero h1{font-size:28px}.hero p{font-size:17px}
+h1{font-size:30px}
+.rt tr:first-child{display:none}
+.rt,.rt tbody,.rt tr,.rt td{display:block;width:100%}
+.rt tr{border:1px solid var(--line);border-radius:16px;padding:8px 14px;margin-bottom:12px}
+.rt td{border:0;padding:5px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}
+.rt td::before{content:attr(data-label);color:var(--mute);font-weight:600;text-align:left}
+.rt td:first-child{font-size:18px}
+.rt td:last-child{justify-content:flex-end;padding-top:10px}
+.rt td:last-child::before{content:none}
+.tools select,.tools .btn{flex:1}
+iframe{height:620px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -185,7 +205,7 @@ function coverage(){
  <button class="btn ghost" onclick="exportData()">Export backup</button><button class="btn ghost" onclick="$('#imp').click()">Import backup</button><input id="imp" type="file" accept=".json" hidden onchange="importData(this.files[0])"></div>
  <div class="tw" id="rows"></div></div>`}
 function rows(){const list=clients.filter(x=>x.name.toLowerCase().includes(filt.q.toLowerCase())&&(!filt.p||x.pkg===filt.p));
- $('#rows').innerHTML=list.length?`<table><tr><th>Name</th><th>Age</th><th>Smoker</th><th>Package</th><th>Phone</th><th>Quotes</th><th></th></tr>${list.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.note?`<small style="display:block;color:var(--mute)">${esc(x.note)}</small>`:''}</td><td>${x.age}</td><td><span class="tag ${x.smoker==='Yes'?'y':'n'}">${x.smoker}</span></td><td><span class="pill ${x.pkg}">${x.pkg}</span></td><td>${esc(x.phone||'–')}</td><td>${(x.quotes||[]).length}</td><td style="white-space:nowrap;text-align:right"><button class="btn ghost sm" onclick="addEdit('${x.id}')">Edit</button> <button class="btn ghost sm del" onclick="delClient('${x.id}')">Delete</button></td></tr>`).join('')}</table>`:`<div class="empty">${clients.length?'No customers match your search.':'No customers yet. Select Add customer to start.'}</div>`}
+ $('#rows').innerHTML=list.length?`<table class="rt"><tr><th>Name</th><th>Age</th><th>Smoker</th><th>Package</th><th>Phone</th><th>Quotes</th><th></th></tr>${list.map(x=>`<tr><td data-label="Name"><b>${esc(x.name)}</b>${x.note?`<small style="display:block;color:var(--mute)">${esc(x.note)}</small>`:''}</td><td data-label="Age">${x.age}</td><td data-label="Smoker"><span class="tag ${x.smoker==='Yes'?'y':'n'}">${x.smoker}</span></td><td data-label="Package"><span class="pill ${x.pkg}">${x.pkg}</span></td><td data-label="Phone">${esc(x.phone||'–')}</td><td data-label="Quotes">${(x.quotes||[]).length}</td><td data-label="" style="white-space:nowrap;text-align:right"><button class="btn ghost sm" onclick="addEdit('${x.id}')">Edit</button> <button class="btn ghost sm del" onclick="delClient('${x.id}')">Delete</button></td></tr>`).join('')}</table>`:`<div class="empty">${clients.length?'No customers match your search.':'No customers yet. Select Add customer to start.'}</div>`}
 function addEdit(id){const x=clients.find(c=>c.id===id)||{};const d=$('#dlg');
  d.innerHTML=`<form class="f" method="dialog" id="cf"><h2>${id?'Edit customer':'Add customer'}</h2>
  <label>Full name</label><input name="name" required value="${esc(x.name||'')}">
