@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIA Takaful Tracker</title>
+<style>
+:root{--red:#b0123f;--red-d:#8c0c32;--pink:#e0467c;--blush:#ffe3ec;--ink:#3b1625;--mute:#8a6272;--bg:#fff3f7;--card:#fff;--line:#f6d3df;--gold:#c9a227;--silver:#9aa3ad;--bronze:#b0743c;--ok:#1e8e5a;
+--f:'Times New Roman',Times,'Liberation Serif',serif}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--f);background:linear-gradient(160deg,#fff7fa 0%,#ffe6ee 60%,#fcd3e1 100%) fixed;color:var(--ink);font-size:17px;line-height:1.5;display:flex;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+aside{width:260px;background:linear-gradient(180deg,#9c0f38 0%,#c41f55 55%,#e0467c 100%);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 20px;border-bottom:1px solid rgba(255,255,255,.25);margin-bottom:14px}
+.brand b{font-size:23px;font-style:italic;line-height:1.1}
+.brand small{display:block;font-weight:500;font-size:13.5px;opacity:.85}
+.logo{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:800;font-size:15px}
+nav a{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:99px;font-size:17px;color:#fff;text-decoration:none;font-weight:600;opacity:.88}
+nav a:hover{background:rgba(255,255,255,.12);opacity:1}
+nav a.on{background:#fff;color:var(--red);opacity:1}
+nav svg{width:18px;height:18px;flex-shrink:0}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid rgba(255,255,255,.25)}
+.me .av{width:40px;height:40px;border-radius:50%;background:#fff3 center/cover;display:grid;place-items:center;font-weight:700}
+.me small{display:block;opacity:.85;font-size:13.5px}
+main{flex:1;padding:32px 36px 60px;min-width:0;max-width:1180px}
+h1{font-size:36px;font-style:italic;font-weight:700;color:var(--red);line-height:1.15}
+.sub{color:var(--mute);margin:2px 0 24px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top .sub{margin-bottom:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 24px #b0123f14}
+.card h2{font-size:21px;font-weight:700;font-style:italic;color:var(--red);margin-bottom:14px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(4,1fr);margin-bottom:16px}
+.kpi{border-left:4px solid var(--line)}
+.kpi span{color:var(--mute);font-size:14.5px;font-weight:600}
+.kpi b{display:block;font-size:32px;font-weight:800;letter-spacing:-1px;line-height:1.2}
+.kpi.all{border-color:var(--red)}.kpi.g{border-color:var(--gold)}.kpi.s{border-color:var(--silver)}.kpi.b{border-color:var(--bronze)}
+.two{grid-template-columns:1.1fr 1fr;margin-bottom:16px}
+.three{grid-template-columns:1fr 1fr 1fr;margin-bottom:16px}
+.btn{background:linear-gradient(120deg,var(--red),var(--pink));color:#fff;border:0;padding:10px 22px;border-radius:99px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(.92)}
+.btn.ghost{background:#fff;color:var(--red);border:1.5px solid var(--line)}
+.btn.ghost:hover{background:var(--blush);filter:none}
+.btn.sm{padding:6px 12px;font-size:14.5px}
+.btn.del{color:var(--red)}
+.donut{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.ring{width:140px;height:140px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.ring i{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:22px}
+.legend div{display:flex;align-items:center;gap:8px;margin:4px 0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.bar{display:grid;grid-template-columns:58px 1fr 28px;align-items:center;gap:10px;margin:9px 0;font-size:14.5px;font-weight:600}
+.bar div{height:10px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--pink));border-radius:6px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14.5px;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13.5px;font-weight:700;color:#fff}
+.pill.Gold{background:var(--gold)}.pill.Silver{background:var(--silver)}.pill.Bronze{background:var(--bronze)}
+.tag{font-size:13.5px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--bg)}
+.tag.y{background:#fde8ed;color:var(--red)}.tag.n{background:#e4f5ec;color:var(--ok)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.tools input,.tools select,.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:#fff;width:100%}
+.tools input{flex:1;min-width:180px;width:auto}.tools select{width:auto}
+.empty{text-align:center;color:var(--mute);padding:36px 12px}
+dialog{border:0;border-radius:24px;padding:26px;width:min(460px,92vw);box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#0006}
+dialog h2{margin-bottom:16px;font-size:26px;font-style:italic;color:var(--red)}
+.f label{display:block;font-weight:600;font-size:14.5px;margin:12px 0 4px}
+.f .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
+.cta{background:var(--blush);color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cta h2{margin:0 0 2px;font-size:17px}.cta p{opacity:.8}
+.files li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.files li:last-child{border:0}.files small{color:var(--mute)}
+.qgrid{grid-template-columns:260px 1fr}
+.pick button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 6px;cursor:pointer;border-radius:0}
+.pick button.on{background:var(--blush);color:var(--red);font-weight:700}
+.pick small{color:var(--mute);display:block}
+.prof{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.photo{width:100%;aspect-ratio:1;border-radius:12px;background:var(--bg) center/cover;display:grid;place-items:center;color:var(--mute);margin-bottom:12px;text-align:center;padding:10px}
+.poster{width:100%;border-radius:10px;border:1px solid var(--line);display:block;margin-bottom:12px}
+.ph{aspect-ratio:3/4;background:var(--bg);border-radius:10px;display:grid;place-items:center;color:var(--mute);margin-bottom:12px;text-align:center;padding:16px}
+iframe{width:100%;height:760px;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:16px}
+.note{font-size:14.5px;color:var(--mute);margin-top:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:8px;font-weight:600;z-index:9}
+@media(max-width:900px){
+body{flex-direction:column}
+aside{width:100%;height:auto;position:static;padding:14px;flex-direction:row;flex-wrap:wrap;align-items:center}
+.brand{border:0;margin:0;padding:0 8px 0 0}.me{display:none}
+nav{display:flex;gap:4px;overflow-x:auto;width:100%}nav a{white-space:nowrap;padding:8px 12px}
+main{padding:20px 16px 50px}
+.kpis{grid-template-columns:1fr 1fr}.two,.three,.qgrid,.prof{grid-template-columns:1fr}
+}
+
+.hero{display:flex;gap:26px;align-items:center;background:linear-gradient(120deg,#a8113f,#e0467c);color:#fff;border-radius:28px;padding:28px 34px;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:0 14px 34px #b0123f40}
+.hero::after{content:"♥";position:absolute;right:150px;top:-50px;font-size:230px;opacity:.1;pointer-events:none}
+.hero .face{width:120px;height:120px;border-radius:50%;border:4px solid #fff;background:#fff center/cover;flex-shrink:0;box-shadow:0 6px 18px #0003}
+.hero .tx{flex:1;min-width:220px;position:relative;z-index:1}
+.hero h1{color:#fff;font-size:40px}
+.hero p{margin:6px 0 14px;font-size:19px;opacity:.95}
+.hero .chip{display:inline-block;background:#ffffff2e;border:1px solid #fff8;border-radius:99px;padding:3px 14px;margin-bottom:14px;font-size:15.5px}
+.hero .btn{background:#fff;color:var(--red)}
+.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.hero .hp img{height:200px;border-radius:14px;border:3px solid #fff;transform:rotate(3deg);box-shadow:0 10px 24px #0004;display:block}
+.foot{text-align:center;color:var(--red);font-style:italic;font-size:19px;margin-top:34px}
+@media(max-width:900px){.hero{padding:22px}.hero .hp{display:none}.hero h1{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo">AIA</div><b>Takaful Tracker<small>Medical card ♥</small></b></div>
+  <nav id="nav"></nav>
+  <div class="me"><div class="av" id="sideAv"></div><div><b id="sideName">Your name</b><small>Takaful agent</small></div></div>
+</aside>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+
+<script>
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScrQURHKbV5WiARyRxGS_mDJmgKZ9xAEF_w6te3dmJjnGZ61g/viewform';
+const PK=['Gold','Silver','Bronze'], COL={Gold:'#c9a227',Silver:'#9aa3ad',Bronze:'#b0743c'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{toast('Could not save. Browser storage is full or blocked.')}};
+let clients=load('aia_clients',[]), profile=load('aia_profile',{});
+let qSel=null, filt={q:'',p:''};
+
+/* file storage (photo, poster, quotation PDFs) */
+const idb=new Promise((res,rej)=>{const r=indexedDB.open('aia-tracker',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const tx=async(m,fn)=>{const d=await idb;return new Promise((res,rej)=>{const t=d.transaction('f',m);const q=fn(t.objectStore('f'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)})};
+const fget=k=>tx('readonly',s=>s.get(k)), fput=(k,v)=>tx('readwrite',s=>s.put(v,k)), fdel=k=>tx('readwrite',s=>s.delete(k));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2400)}
+
+const IC={
+ dash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>',
+ users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M17 4a4 4 0 010 8M22 21c0-3-2-5.500-4-6.500"/></svg>',
+ file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>',
+ me:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>',
+ form:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>'};
+const PAGES=[['dashboard','Dashboard','dash'],['coverage','Coverage','users'],['quotations','Quotations','file'],['profile','Profile & poster','me'],['apply','Apply online','form']];
+
+function nav(){const h=(location.hash||'#dashboard').slice(1);
+ $('#nav').innerHTML=PAGES.map(([id,t,i])=>`<a href="#${id}" class="${h===id?'on':''}">${IC[i]}${t}</a>`).join('');
+ $('#sideName').textContent=profile.name||'Your name';
+ fget('photo').then(b=>{$('#sideAv').style.backgroundImage=`url(${b?URL.createObjectURL(b):'avatar.jpg'})`;$('#sideAv').textContent=''}).catch(()=>{$('#sideAv').style.backgroundImage='url(avatar.jpg)'});
+ return h}
+
+/* ---------- dashboard ---------- */
+function dashboard(){
+ const n=clients.length, c=p=>clients.filter(x=>x.pkg===p).length;
+ const smk=clients.filter(x=>x.smoker==='Yes').length;
+ const avg=n?Math.round(clients.reduce((a,x)=>a+x.age,0)/n):0;
+ const bands=[['0–17',0,17],['18–29',18,29],['30–39',30,39],['40–49',40,49],['50–59',50,59],['60+',60,200]].map(([l,a,b])=>[l,clients.filter(x=>x.age>=a&&x.age<=b).length]);
+ const mx=Math.max(1,...bands.map(b=>b[1]));
+ let acc=0;const stops=n?PK.map(p=>{const s=acc,e=acc+c(p)/n*100;acc=e;return `${COL[p]} ${s}% ${e}%`}).join(','):'#eee 0 100%';
+ const recent=[...clients].sort((a,b)=>b.added-a.added).slice(0,5);
+ return `<div class="hero"><div class="face" id="heroFace" style="background-image:url(avatar.jpg)"></div><div class="tx"><span class="chip">From RM160 / month · Dec promo RM28</span><h1>Your Health, Our Priority</h1><p>${profile.name?'Hi '+esc(profile.name)+', l':'L'}et’s get your customers covered today.</p><a class="btn" href="#coverage" onclick="setTimeout(()=>addEdit(),50)">Add customer</a> <a class="btn ghost" href="${FORM}" target="_blank" rel="noopener">Open form</a></div><a class="hp" href="#profile" aria-label="View my poster"><img src="poster.jpg" alt="My AIA Takaful poster"></a></div>
+ <div class="grid kpis">
+  <div class="card kpi all"><span>Total customers</span><b>${n}</b></div>
+  <div class="card kpi g"><span>Gold</span><b>${c('Gold')}</b></div>
+  <div class="card kpi s"><span>Silver</span><b>${c('Silver')}</b></div>
+  <div class="card kpi b"><span>Bronze</span><b>${c('Bronze')}</b></div></div>
+ <div class="grid two">
+  <div class="card"><h2>Package split</h2><div class="donut"><div class="ring" style="background:conic-gradient(${stops})"><i>${n}</i></div>
+   <div class="legend">${PK.map(p=>`<div><span class="dot" style="background:${COL[p]}"></span>${p}: <b>${c(p)}</b></div>`).join('')}</div></div></div>
+  <div class="card"><h2>Age groups</h2>${bands.map(([l,v])=>`<div class="bar"><span>${l}</span><div><i style="width:${v/mx*100}%"></i></div><span>${v}</span></div>`).join('')}</div></div>
+ <div class="grid three">
+  <div class="card"><h2>Smoking status</h2><div class="bar"><span>Smoker</span><div><i style="width:${n?smk/n*100:0}%"></i></div><span>${smk}</span></div><div class="bar"><span>Non</span><div><i style="width:${n?(n-smk)/n*100:0}%;background:var(--ok)"></i></div><span>${n-smk}</span></div></div>
+  <div class="card"><h2>Average age</h2><b style="font-size:32px;font-weight:800">${avg||'–'}</b><p class="note">${avg?'years across all customers':'Add a customer to see this.'}</p></div>
+  <div class="card"><h2>Quotations filed</h2><b style="font-size:32px;font-weight:800">${clients.reduce((a,x)=>a+(x.quotes||[]).length,0)}</b><p class="note">PDF files uploaded</p></div></div>
+ <div class="card"><h2>Latest customers</h2>${recent.length?`<div class="tw"><table><tr><th>Name</th><th>Age</th><th>Package</th><th>Added</th></tr>${recent.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${x.age}</td><td><span class="pill ${x.pkg}">${x.pkg}</span></td><td>${new Date(x.added).toLocaleDateString('en-GB')}</td></tr>`).join('')}</table></div>`:'<div class="empty">No customers yet. Select Add customer to record the first one.</div>'}</div>
+ <div class="card cta" style="margin-top:16px"><div><h2>AIA Group Takaful – Medical Card</h2><p>Send this form to people who want to apply.</p></div><a class="btn" href="${FORM}" target="_blank" rel="noopener">Open application form</a></div>`}
+
+/* ---------- coverage ---------- */
+function coverage(){
+ const list=clients.filter(x=>x.name.toLowerCase().includes(filt.q.toLowerCase())&&(!filt.p||x.pkg===filt.p));
+ return `<div class="top"><div><h1>Coverage</h1><p class="sub">People who agreed to purchase with you.</p></div><button class="btn" onclick="addEdit()">Add customer</button></div>
+ <div class="card"><div class="tools"><input id="q" placeholder="Search by name" value="${esc(filt.q)}" oninput="filt.q=this.value;rows()" aria-label="Search by name">
+ <select onchange="filt.p=this.value;rows()" aria-label="Filter by package"><option value="">All packages</option>${PK.map(p=>`<option ${filt.p===p?'selected':''}>${p}</option>`).join('')}</select>
+ <button class="btn ghost" onclick="exportData()">Export backup</button><button class="btn ghost" onclick="$('#imp').click()">Import backup</button><input id="imp" type="file" accept=".json" hidden onchange="importData(this.files[0])"></div>
+ <div class="tw" id="rows"></div></div>`}
+function rows(){const list=clients.filter(x=>x.name.toLowerCase().includes(filt.q.toLowerCase())&&(!filt.p||x.pkg===filt.p));
+ $('#rows').innerHTML=list.length?`<table><tr><th>Name</th><th>Age</th><th>Smoker</th><th>Package</th><th>Phone</th><th>Quotes</th><th></th></tr>${list.map(x=>`<tr><td><b>${esc(x.name)}</b>${x.note?`<small style="display:block;color:var(--mute)">${esc(x.note)}</small>`:''}</td><td>${x.age}</td><td><span class="tag ${x.smoker==='Yes'?'y':'n'}">${x.smoker}</span></td><td><span class="pill ${x.pkg}">${x.pkg}</span></td><td>${esc(x.phone||'–')}</td><td>${(x.quotes||[]).length}</td><td style="white-space:nowrap;text-align:right"><button class="btn ghost sm" onclick="addEdit('${x.id}')">Edit</button> <button class="btn ghost sm del" onclick="delClient('${x.id}')">Delete</button></td></tr>`).join('')}</table>`:`<div class="empty">${clients.length?'No customers match your search.':'No customers yet. Select Add customer to start.'}</div>`}
+function addEdit(id){const x=clients.find(c=>c.id===id)||{};const d=$('#dlg');
+ d.innerHTML=`<form class="f" method="dialog" id="cf"><h2>${id?'Edit customer':'Add customer'}</h2>
+ <label>Full name</label><input name="name" required value="${esc(x.name||'')}">
+ <div class="row"><div><label>Age</label><input name="age" type="number" min="0" max="120" required value="${x.age??''}"></div>
+ <div><label>Smoker</label><select name="smoker"><option ${x.smoker==='No'?'selected':''}>No</option><option ${x.smoker==='Yes'?'selected':''}>Yes</option></select></div></div>
+ <div class="row"><div><label>Package</label><select name="pkg">${PK.map(p=>`<option ${x.pkg===p?'selected':''}>${p}</option>`).join('')}</select></div>
+ <div><label>Phone (optional)</label><input name="phone" value="${esc(x.phone||'')}"></div></div>
+ <label>Note (optional)</label><textarea name="note" rows="2">${esc(x.note||'')}</textarea>
+ <div class="acts"><button type="button" class="btn ghost" onclick="$('#dlg').close()">Cancel</button><button class="btn">Save customer</button></div></form>`;
+ d.showModal();
+ $('#cf').onsubmit=e=>{const f=Object.fromEntries(new FormData(e.target));f.age=+f.age;
+  if(id){Object.assign(x,f)}else{clients.push({id:uid(),added:Date.now(),quotes:[],...f})}
+  save('aia_clients',clients);toast('Customer saved');render()}}
+async function delClient(id){const x=clients.find(c=>c.id===id);if(!confirm(`Delete ${x.name} and their quotation files?`))return;
+ for(const q of x.quotes||[])await fdel(q.key);clients=clients.filter(c=>c.id!==id);save('aia_clients',clients);toast('Customer deleted');render()}
+function exportData(){const b=new Blob([JSON.stringify({clients,profile},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='aia-tracker-backup.json';a.click()}
+function importData(f){if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);clients=d.clients||[];profile=d.profile||{};save('aia_clients',clients);save('aia_profile',profile);toast('Backup imported. Quotation PDFs must be uploaded again.');render()}catch{toast('That file is not a valid backup.')}})}
+
+/* ---------- quotations ---------- */
+function quotations(){
+ if(!qSel||!clients.find(c=>c.id===qSel))qSel=clients[0]?.id;
+ const x=clients.find(c=>c.id===qSel);
+ return `<div class="top"><div><h1>Quotations</h1><p class="sub">Keep the quotation PDF for each customer in one place.</p></div></div>
+ ${clients.length?`<div class="grid qgrid"><div class="card pick"><h2>Customers</h2>${clients.map(c=>`<button class="${c.id===qSel?'on':''}" onclick="qSel='${c.id}';render()">${esc(c.name)}<small>${c.pkg} · ${(c.quotes||[]).length} file(s)</small></button>`).join('')}</div>
+ <div class="card"><h2>${esc(x.name)}</h2><span class="pill ${x.pkg}">${x.pkg}</span>
+ <ul class="files" style="margin:16px 0">${(x.quotes||[]).map((q,i)=>`<li><div><b>${esc(q.name)}</b><br><small>${(q.size/1024).toFixed(0)} KB · ${new Date(q.date).toLocaleDateString('en-GB')}</small></div><div><button class="btn ghost sm" onclick="openQ('${q.key}')">Open</button> <button class="btn ghost sm del" onclick="delQ(${i})">Remove</button></div></li>`).join('')||'<li class="empty" style="display:block">No quotation uploaded yet.</li>'}</ul>
+ <button class="btn" onclick="$('#qf').click()">Upload quotation PDF</button><input id="qf" type="file" accept="application/pdf" hidden onchange="upQ(this.files[0])">
+ <p class="note">Files stay in this browser only. They are not uploaded to GitHub.</p></div></div>`:'<div class="card empty">Add a customer in Coverage first, then upload their quotation here.</div>'}`}
+async function upQ(f){if(!f)return;if(f.type!=='application/pdf'){toast('Please choose a PDF file.');return}
+ const x=clients.find(c=>c.id===qSel),key='q:'+uid();await fput(key,f);(x.quotes=x.quotes||[]).push({key,name:f.name,size:f.size,date:Date.now()});save('aia_clients',clients);toast('Quotation uploaded');render()}
+async function openQ(k){const b=await fget(k);if(!b){toast('File not found in this browser.');return}window.open(URL.createObjectURL(b),'_blank')}
+async function delQ(i){const x=clients.find(c=>c.id===qSel);if(!confirm('Remove this quotation?'))return;await fdel(x.quotes[i].key);x.quotes.splice(i,1);save('aia_clients',clients);render()}
+
+/* ---------- profile ---------- */
+function profilePage(){const p=profile;
+ return `<div class="top"><div><h1>Profile & poster</h1><p class="sub">Your photo, contact details and promotional poster.</p></div></div>
+ <div class="prof"><div class="card"><div class="photo" id="photo">No photo yet</div><button class="btn ghost" onclick="$('#pf').click()">Upload photo</button><input id="pf" type="file" accept="image/*" hidden onchange="upImg('photo',this.files[0])">
+  <form class="f" id="pform" style="margin-top:8px"><label>Name</label><input name="name" value="${esc(p.name||'')}">
+  <label>Agent code</label><input name="code" value="${esc(p.code||'')}"><label>Phone / WhatsApp</label><input name="phone" value="${esc(p.phone||'')}">
+  <label>Short bio</label><textarea name="bio" rows="3">${esc(p.bio||'')}</textarea><div class="acts"><button class="btn">Save profile</button></div></form></div>
+ <div class="card"><h2>Poster</h2><div id="poster" class="ph">Loading poster…</div><button class="btn ghost" onclick="$('#pp').click()">Upload poster</button> <button class="btn ghost" id="dlp" style="display:none">Download poster</button><input id="pp" type="file" accept="image/*" hidden onchange="upImg('poster',this.files[0])"></div></div>`}
+async function afterProfile(){
+ const ph=await fget('photo').catch(()=>0);$('#photo').style.backgroundImage=`url(${ph?URL.createObjectURL(ph):'avatar.jpg'})`;$('#photo').textContent='';
+ const po=await fget('poster').catch(()=>0);{const u=po?URL.createObjectURL(po):'poster.jpg';$('#poster').outerHTML=`<img class="poster" id="poster" src="${u}" alt="Poster">`;const d=$('#dlp');d.style.display='';d.onclick=()=>{const a=document.createElement('a');a.href=u;a.download='aia-poster.jpg';a.click()}}
+ $('#pform').onsubmit=e=>{e.preventDefault();profile=Object.fromEntries(new FormData(e.target));save('aia_profile',profile);toast('Profile saved');nav()}}
+async function upImg(k,f){if(!f)return;await fput(k,f);toast('Image saved');render()}
+
+/* ---------- apply ---------- */
+function apply(){return `<div class="top"><div><h1>Apply online</h1><p class="sub">AIA Group Takaful – Medical Card application form.</p></div><a class="btn" href="${FORM}" target="_blank" rel="noopener">Open in new tab</a></div>
+ <div class="card"><p>Share this link with anyone who wants to apply:</p><p style="margin-top:6px"><input readonly value="${FORM}" style="width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px" onclick="this.select()"></p>
+ <button class="btn ghost sm" style="margin-top:10px" onclick="navigator.clipboard.writeText('${FORM}').then(()=>toast('Link copied'))">Copy link</button></div>
+ <iframe src="${FORM}?embedded=true" title="AIA Group Takaful Medical Card form">Loading…</iframe>`}
+
+function render(){const h=nav();$('#dlg').open&&$('#dlg').close();
+ const m={dashboard,coverage,quotations,profile:profilePage,apply};$('#app').innerHTML=(m[h]||dashboard)();
+ if(h==='dashboard')fget('photo').then(b=>{if(b)$('#heroFace').style.backgroundImage=`url(${URL.createObjectURL(b)})`}).catch(()=>{});if(h==='coverage')rows();if(h==='profile')afterProfile();$('#app').insertAdjacentHTML('beforeend','<p class="foot">Let’s get you covered today ♥</p>');window.scrollTo(0,0)}
+addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
